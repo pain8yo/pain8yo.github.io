@@ -1,92 +1,84 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ponyville — конструктор города</title>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#202b35"><title>Ponyville — 3D-конструктор</title>
 <style>
-:root{--ink:#46354f;--pink:#ed8bb7;--lav:#eee7fa;--panel:#fffafd;--line:#e6d9eb}
-*{box-sizing:border-box}body{margin:0;background:#f8f2fa;color:var(--ink);font:14px/1.4 system-ui,-apple-system,Segoe UI,sans-serif}
-header{height:58px;background:#fff;display:flex;align-items:center;gap:14px;padding:0 18px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-.logo{font-weight:850;font-size:19px;color:#a44d85}.sub{color:#8e7c96}.layout{display:grid;grid-template-columns:310px 1fr;height:calc(100vh - 58px)}
-aside{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
-.tabs{display:flex;flex-wrap:wrap;padding:10px;gap:6px;border-bottom:1px solid var(--line)}button,.tab{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:7px 10px;cursor:pointer;font:inherit}.tab.active,button.primary{background:#eeb1d0;border-color:#eeb1d0;color:#542b4b;font-weight:700}
-.tools{padding:10px;display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line)}input,select{border:1px solid var(--line);border-radius:8px;padding:8px;background:white;color:var(--ink);font:inherit}.search{width:100%}
-.catalog{overflow:auto;padding:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start}.card{background:white;border:1px solid var(--line);border-radius:10px;padding:7px;cursor:grab;min-width:0}.card:hover{border-color:var(--pink);box-shadow:0 3px 12px #c28aa633}.card img{width:100%;height:92px;object-fit:contain;display:block}.card .name{font-size:12px;line-height:1.25;margin-top:4px;min-height:30px}
-main{min-width:0;display:flex;flex-direction:column}.toolbar{background:#fff;padding:9px 12px;display:flex;gap:7px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line)}.toolbar .spacer{flex:1}
-.viewport{flex:1;overflow:auto;background-color:#f0e9f2;background-image:linear-gradient(45deg,#e9e0ed 25%,transparent 25%),linear-gradient(-45deg,#e9e0ed 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#e9e0ed 75%),linear-gradient(-45deg,transparent 75%,#e9e0ed 75%);background-size:28px 28px;background-position:0 0,0 14px,14px -14px,-14px 0}
-#board{position:relative;width:1400px;height:1000px;margin:35px auto;background:#c6e7c0;border:5px solid #fff;border-radius:20px;box-shadow:0 10px 35px #60466b33;overflow:hidden;background-image:linear-gradient(rgba(255,255,255,.17) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.17) 1px,transparent 1px);background-size:35px 35px}
-#board:before{content:"PONYVILLE";position:absolute;top:16px;left:22px;font-size:26px;font-weight:900;letter-spacing:5px;color:#ffffff9c;pointer-events:none}
-.placed{position:absolute;transform-origin:center;cursor:move;display:flex;align-items:center;justify-content:center;user-select:none}.placed img{width:100%;height:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 3px 3px #47633b55)}.placed.selected{outline:2px dashed #d34b9a;outline-offset:3px;z-index:4!important}.placed .tag{position:absolute;bottom:-17px;white-space:nowrap;font-size:10px;color:#49354d;background:#ffffffc9;border-radius:5px;padding:1px 4px;pointer-events:none}
-.empty{grid-column:1/-1;color:#927f99;text-align:center;padding:25px}.hint{padding:9px 12px;background:#fff;border-top:1px solid var(--line);color:#86768e;font-size:12px}
-#status{font-size:12px;color:#8b708d}.modal{position:fixed;inset:0;background:#24152b77;display:none;align-items:center;justify-content:center;z-index:20}.box{background:white;border-radius:14px;padding:18px;width:min(420px,92vw);box-shadow:0 15px 50px #0003}.box h3{margin:0 0 12px}.box label{display:block;margin:10px 0 4px}.box input,.box select{width:100%}.box .row{display:flex;gap:8px;margin-top:14px}
-@media(max-width:760px){header{height:48px;padding:0 9px}.logo{font-size:15px}.sub{display:none}.layout{height:calc(100dvh - 48px);grid-template-columns:1fr;grid-template-rows:minmax(155px,35dvh) minmax(0,1fr)}aside{border-right:0;border-bottom:1px solid var(--line);min-height:0}.tabs{padding:6px;gap:4px;flex-wrap:nowrap;overflow-x:auto}.tabs button{white-space:nowrap;padding:6px 9px}.tools{padding:6px;display:grid;grid-template-columns:1fr auto}.search{grid-column:1/-1}.catalog{display:flex;overflow-x:auto;overflow-y:hidden;padding:6px;gap:7px}.card{flex:0 0 94px;padding:5px}.card img{height:70px}.card .name{font-size:11px;min-height:28px}.toolbar{padding:6px;gap:5px}.toolbar button{padding:6px 8px;font-size:12px}.hint{font-size:10px;padding:6px}#board{margin:10px}main{min-height:0}.viewport{min-height:0}}
+:root{color-scheme:dark;--bg:#18232c;--panel:#24323d;--line:#3a4b58;--pink:#f3a5c7;--mint:#a7dfca;--text:#f5f2ee}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px system-ui, sans-serif;overflow:hidden}header{height:54px;display:flex;align-items:center;gap:12px;padding:0 14px;background:#111a21;border-bottom:1px solid var(--line)}header strong{font-size:16px}header span{color:#aab8c1;font-size:12px}.app{height:calc(100dvh - 54px);display:grid;grid-template-columns:270px 1fr}.side{background:var(--panel);overflow:auto;padding:12px;border-right:1px solid var(--line)}.side h3{margin:5px 0 10px;font-size:14px}.search{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;background:#17232c;color:white;margin-bottom:9px}.cats{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}.cats button,.tools button,.action{border:1px solid var(--line);background:#30424f;color:white;border-radius:8px;padding:8px;cursor:pointer}.cats button.active,.tools button.active{background:#a24d79;border-color:#f3a5c7}.catalog{display:grid;grid-template-columns:1fr 1fr;gap:7px}.item{background:#1b2932;border:1px solid #40515d;border-radius:10px;padding:9px;text-align:left;color:white;cursor:pointer;min-height:86px}.item.sel{outline:2px solid var(--pink)}.ico{font-size:28px;display:block;margin-bottom:3px}.item small{color:#b9c5cc}.hint{font-size:11px;color:#aab8c1;line-height:1.45;margin:10px 0}.main{position:relative;min-width:0}#view{width:100%;height:100%;display:block;touch-action:none}.toolbar{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}.toolbar>*{pointer-events:auto}.tools{display:flex;gap:5px;flex-wrap:wrap}.tools button,.action{background:#18252edc;backdrop-filter:blur(8px)}.status{margin-left:auto;background:#18252edc;padding:8px 10px;border-radius:8px;color:#d9e3e8;font-size:12px}.bottom{position:absolute;bottom:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}.bottom>*{pointer-events:auto}.help{background:#18252edc;padding:8px 10px;border-radius:8px;font-size:11px;color:#d4dfe5}.toast{position:absolute;bottom:56px;left:50%;transform:translateX(-50%);background:#101820;padding:9px 14px;border:1px solid var(--line);border-radius:9px;display:none}.mobile-toggle{display:none}
+@media(max-width:760px){.app{grid-template-columns:1fr}.side{position:absolute;z-index:5;top:54px;bottom:0;width:min(82vw,300px);transform:translateX(-102%);transition:.2s;box-shadow:8px 0 30px #0008}.side.open{transform:none}.mobile-toggle{display:inline-block}.status{display:none}.toolbar{right:6px;left:6px}.tools button{padding:7px;font-size:12px}.help{max-width:70%;font-size:10px}}
 </style></head><body>
-<header><div class="logo">✦ Ponyville Studio</div><div class="sub">Конструктор города · игровые объекты</div><div class="spacer"></div><span id="status">Загрузка игрового каталога…</span></header>
-<div class="layout"><aside><div class="tabs" id="tabs"></div><div class="tools"><input class="search" id="search" placeholder="Поиск по названию…"><select id="sort"><option value="name">По названию</option><option value="index">По порядку игры</option></select></div><div class="catalog" id="catalog"><div class="empty">Подключаю каталог объектов…</div></div></aside>
-<main><div class="toolbar"><button class="primary" id="save">Сохранить</button><button id="export">Экспорт проекта</button><button id="import">Импорт</button><input id="file" type="file" accept=".json,application/json" hidden><span class="spacer"></span><button id="zoomOut">−</button><span id="zoomLabel">100%</span><button id="zoomIn">+</button><button id="grid">Сетка: вкл</button><button id="duplicate">Дублировать</button><button id="editSelected">Параметры</button><button id="deleteSelected">Удалить выбранное</button><button id="clear">Очистить</button></div><div class="viewport" id="viewport"><div id="board"></div></div><div class="hint">Перетащи объект из каталога на карту. Выбери объект на карте, чтобы переместить его или изменить параметры двойным нажатием. Дороги и декор можно размещать многократно; каждая пони может быть назначена только одному дому.</div></main></div>
-<div class="modal" id="modal"><div class="box"><h3 id="modalTitle">Параметры объекта</h3><label>Размер</label><input id="size" type="range" min="35" max="260" value="100"><label>Поворот</label><input id="rotation" type="range" min="0" max="359" value="0"><label>Подпись</label><input id="label" placeholder="Название"><label>Назначить пони этому дому</label><select id="resident"><option value="">Не назначена</option></select><div class="row"><button class="primary" id="apply">Применить</button><button id="delete">Удалить объект</button><button id="close">Закрыть</button></div></div></div>
-<script>
-const BASE='https://assets.all-the-ponies.com/';
-const categories=[['pony','Пони'],['house','Дома'],['shop','Магазины'],['decor','Декор'],['path','Дороги']];
-let data={},active='pony',items=[],selected=null,zoom=1,showGrid=true,dragged=null,moving=null;
-const $=id=>document.getElementById(id),board=$('board');
-const uid=()=> 'o'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const asset=p=>p?new URL(String(p).replace(/^\//,''),BASE).href:'';
-const name=o=>o?.preferred_name?.russian||o?.name?.russian||o?.preferred_name?.english||o?.name?.english||String(o?.id??'Объект');
-const image=o=>asset(o?.image?.main?.path||o?.image?.preview?.path||o?.image?.portrait?.path);
-const objects=k=>Object.values(data[k]?.objects||{});
-function status(t){$('status').textContent=t}
-function renderTabs(){$('tabs').innerHTML=categories.map(([k,v])=>'<button class="tab '+(active===k?'active':'')+'" data-cat="'+k+'">'+v+'</button>').join('');$('tabs').querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{active=b.dataset.cat;renderTabs();renderCatalog()})}
-function renderCatalog(){
- const q=$('search').value.trim().toLocaleLowerCase('ru');
- let list=objects(active).filter(o=>name(o).toLocaleLowerCase('ru').includes(q)||String(o.id).toLowerCase().includes(q));
- if($('sort').value==='name')list.sort((a,b)=>name(a).localeCompare(name(b),'ru'));
- else list.sort((a,b)=>(a.index??a.order??0)-(b.index??b.order??0));
- const root=$('catalog');root.replaceChildren();
- if(!list.length){root.innerHTML='<div class="empty">Ничего не найдено</div>';return}
- for(const o of list){const c=document.createElement('button');c.className='card';c.type='button';c.draggable=true;
- const im=document.createElement('img');im.loading='lazy';im.src=image(o);im.alt=name(o);im.onerror=()=>{im.style.display='none'};
- const label=document.createElement('div');label.className='name';label.textContent=name(o);c.append(im,label);
- c.addEventListener('click',()=>{dragged={cat:active,obj:o};status('Выбрано: '+name(o)+' · нажми на карту, чтобы разместить')});
- c.addEventListener('dragstart',e=>{dragged={cat:active,obj:o};e.dataTransfer.setData('text/plain',String(o.id))});
- root.append(c)}
- status('Категория: '+categories.find(x=>x[0]===active)[1]+' · '+list.length+' объектов')
-}
-function addObject(cat,o,x,y){
- if(cat==='pony'&&items.some(v=>v.cat==='pony'&&String(v.id)===String(o.id))){status('Эта пони уже размещена — повтор запрещён');return}
- items.push({uid:uid(),cat,id:o.id,x:Math.max(0,Math.min(1300,x-50)),y:Math.max(0,Math.min(900,y-50)),size:cat==='pony'?70:100,rotation:0,label:name(o),resident:''});
- selected=items.at(-1).uid;renderBoard();status('Размещено: '+name(o))
-}
-function renderBoard(){
- board.replaceChildren();
- board.style.backgroundImage=showGrid?'linear-gradient(rgba(255,255,255,.17) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.17) 1px,transparent 1px)':'none';
- for(const it of items){
-  const el=document.createElement('div');el.className='placed'+(it.uid===selected?' selected':'');
-  Object.assign(el.style,{left:it.x+'px',top:it.y+'px',width:it.size+'px',height:it.size+'px',transform:'rotate('+it.rotation+'deg)',zIndex:String(Math.round(it.y+it.size))});
-  const im=document.createElement('img');im.src=image(data[it.cat]?.objects?.[it.id]);im.alt=it.label||'';im.onerror=()=>{im.style.opacity='.15'};el.append(im);
-  if(it.label){const t=document.createElement('span');t.className='tag';t.textContent=it.label;el.append(t)}
-  el.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();e.stopPropagation();selected=it.uid;moving={uid:it.uid,x:e.clientX,y:e.clientY,ox:it.x,oy:it.y};el.setPointerCapture?.(e.pointerId);renderSelection()});
-  el.addEventListener('click',e=>{e.stopPropagation();selected=it.uid;renderBoard()});
-  board.append(el)
- }
-}
-function renderSelection(){board.querySelectorAll('.placed').forEach(el=>el.classList.toggle('selected',items.find(it=>it.uid===selected)&&el.style.left===items.find(it=>it.uid===selected).x+'px'&&el.style.top===items.find(it=>it.uid===selected).y+'px'))}
-function point(e){const r=board.getBoundingClientRect();return {x:(e.clientX-r.left)*1400/r.width,y:(e.clientY-r.top)*1000/r.height}}
-board.addEventListener('pointermove',e=>{if(!moving)return;const it=items.find(v=>v.uid===moving.uid);if(!it)return;const p=point(e),r=board.getBoundingClientRect(),dx=(e.clientX-moving.x)*1400/r.width,dy=(e.clientY-moving.y)*1000/r.height;it.x=Math.max(0,Math.min(1400-it.size,moving.ox+dx));it.y=Math.max(0,Math.min(1000-it.size,moving.oy+dy));const el=[...board.children].find(n=>n.classList.contains('selected'));if(el){el.style.left=it.x+'px';el.style.top=it.y+'px'}});
-window.addEventListener('pointerup',()=>{if(moving){moving=null;renderBoard()}});
-board.addEventListener('dragover',e=>e.preventDefault());
-board.addEventListener('drop',e=>{e.preventDefault();if(!dragged)return;const p=point(e);addObject(dragged.cat,dragged.obj,p.x,p.y);dragged=null});
-board.addEventListener('click',e=>{if(!dragged)return;const p=point(e);addObject(dragged.cat,dragged.obj,p.x,p.y);dragged=null});
-function openModal(it){selected=it.uid;$('size').value=it.size;$('rotation').value=it.rotation;$('label').value=it.label||'';$('resident').innerHTML='<option value="">Не назначена</option>';for(const p of objects('pony')){const op=document.createElement('option');op.value=p.id;op.textContent=name(p);$('resident').append(op)}$('resident').value=it.resident||'';$('resident').disabled=it.cat!=='house';$('modal').style.display='flex'}
-function applyModal(){const it=items.find(x=>x.uid===selected);if(!it)return;const resident=$('resident').value;if(it.cat==='house'&&resident&&items.some(x=>x.cat==='house'&&x.uid!==it.uid&&String(x.resident)===String(resident))){alert('Эта пони уже живёт в другом доме.');return}it.size=+$('size').value;it.rotation=+$('rotation').value;it.label=$('label').value;if(it.cat==='house')it.resident=resident;$('modal').style.display='none';renderBoard()}
-$('apply').onclick=applyModal;$('close').onclick=()=>$('modal').style.display='none';$('delete').onclick=()=>{items=items.filter(x=>x.uid!==selected);selected=null;$('modal').style.display='none';renderBoard()};
-$('save').onclick=()=>{localStorage.setItem('ponyville-project',JSON.stringify({version:2,items}));status('Сохранено в памяти этого браузера')};
-$('duplicate').onclick=()=>{const it=items.find(x=>x.uid===selected);if(!it)return;if(it.cat==='pony'){status('Пони нельзя дублировать');return}const c={...it,uid:uid(),x:Math.min(1400-it.size,it.x+it.size+12),y:Math.min(1000-it.size,it.y+12),resident:''};items.push(c);selected=c.uid;renderBoard()};
-$('deleteSelected').onclick=()=>{items=items.filter(x=>x.uid!==selected);selected=null;renderBoard()};
-$('clear').onclick=()=>{if(confirm('Удалить все объекты с карты?')){items=[];selected=null;renderBoard();localStorage.removeItem('ponyville-project')}};
-$('export').onclick=()=>{const blob=new Blob([JSON.stringify({version:2,items},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ponyville-city.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
-$('import').onclick=()=>$('file').click();$('file').onchange=async e=>{try{const f=e.target.files[0];if(!f)return;const v=JSON.parse(await f.text());if(!Array.isArray(v.items))throw Error();items=v.items;selected=null;renderBoard();status('Проект импортирован')}catch{alert('Некорректный файл проекта')}e.target.value=''};
-$('zoomIn').onclick=()=>setZoom(zoom*1.12);$('zoomOut').onclick=()=>setZoom(zoom/1.12);
-function setZoom(v){zoom=Math.max(.4,Math.min(1.8,v));board.style.transform='scale('+zoom+')';board.style.transformOrigin='top left';$('zoomLabel').textContent=Math.round(zoom*100)+'%'}
-$('grid').onclick=()=>{showGrid=!showGrid;$('grid').textContent='Сетка: '+(showGrid?'вкл':'выкл');renderBoard()};
-$('search').oninput=renderCatalog;$('sort').onchange=renderCatalog;
-$('editSelected').onclick=()=>{const it=items.find(x=>x.uid===selected);if(it)openModal(it)};
-(async()=>{try{const r=await fetch(BASE+'game_objects.json',{mode:'cors',cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);const all=await r.json();data=all;renderTabs();renderCatalog();const saved=localStorage.getItem('ponyville-project');if(saved){const v=JSON.parse(saved);if(Array.isArray(v.items)){items=v.items;renderBoard()}}const total=categories.reduce((n,[k])=>n+objects(k).length,0);status('Каталог загружен · '+total.toLocaleString('ru')+' объектов')}catch(e){status('Ошибка загрузки каталога');$('catalog').innerHTML='<div class="empty">Игровой каталог сейчас недоступен: '+String(e.message||e)+'</div>'}})();
+<header><button class="action mobile-toggle" id="catalogToggle">☰</button><strong>🌈 Ponyville · 3D-конструктор</strong><span>редактор города</span></header>
+<div class="app"><aside class="side" id="side"><h3>Каталог объектов</h3><input class="search" id="search" placeholder="Поиск объектов…"><div class="cats" id="cats"></div><div class="catalog" id="catalog"></div><p class="hint">Выбери объект, затем коснись свободной клетки на карте. Размеры заданы в клетках. Декор можно размещать многократно.</p><h3>Выбранный объект</h3><div id="selectedInfo" class="hint">Ничего не выбрано</div></aside>
+<main class="main"><canvas id="view"></canvas><div class="toolbar"><div class="tools"><button id="rotate">↻ Поворот</button><button id="delete">Удалить</button><button id="clear">Очистить</button><button id="grid">Сетка ✓</button></div><div class="status" id="status">Карта 50 × 40 клеток</div></div><div class="bottom"><div class="help">Перетаскивай объекты мышью/пальцем · вращай сцену двумя пальцами или перетаскиванием · колесо — масштаб</div><div class="tools"><button id="save">Сохранить</button><button id="export">Экспорт</button><button id="import">Импорт</button><input id="file" type="file" accept="application/json" hidden></div></div><div class="toast" id="toast"></div></main></div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js';
+import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/controls/OrbitControls.js';
+const W=50,H=40,cell=1,canvas=document.querySelector('#view');
+const scene=new THREE.Scene();scene.background=new THREE.Color('#a9d8e8');scene.fog=new THREE.Fog('#a9d8e8',55,115);
+const camera=new THREE.PerspectiveCamera(42,1,.1,250);camera.position.set(33,34,40);
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+scene.add(new THREE.HemisphereLight(0xffffff,0x71835e,2));const sun=new THREE.DirectionalLight(0xffffff,2.1);sun.position.set(-25,45,20);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);scene.add(sun);
+const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,0,0);controls.enableDamping=true;controls.maxPolarAngle=Math.PI/2.08;controls.minDistance=10;controls.maxDistance=95;
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(W,H),new THREE.MeshStandardMaterial({color:'#86b978',roughness:1}));ground.rotation.x=-Math.PI/2;ground.position.y=-.06;ground.receiveShadow=true;scene.add(ground);
+const grid=new THREE.GridHelper(W, W, '#587b58','#9ab88b');grid.scale.z=H/W;grid.position.y=.015;scene.add(grid);
+const border=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(W,.02,H)),new THREE.LineBasicMaterial({color:'#e8f4ce'}));border.position.y=.02;scene.add(border);
+const mats={wall:'#f2d5a5',roof:'#c85f73',blue:'#7bb8d7',pink:'#e9a1c2',green:'#91bd82',wood:'#a9784e',stone:'#b5b4a9',gold:'#e8c66c',white:'#f7f0dc'};
+const data=[
+{id:'house',name:'Жилой дом',cat:'Здания',icon:'🏠',w:4,d:4,h:3,kind:'house',color:'#f0d7ae'},
+{id:'shop',name:'Магазин',cat:'Здания',icon:'🏪',w:5,d:4,h:3.4,kind:'shop',color:'#f3c1cf'},
+{id:'cafe',name:'Кафе',cat:'Здания',icon:'🍰',w:5,d:5,h:3.2,kind:'shop',color:'#f5d6a5'},
+{id:'tower',name:'Башня',cat:'Здания',icon:'🏰',w:4,d:4,h:5,kind:'tower',color:'#b8a4d9'},
+{id:'townhall',name:'Ратуша',cat:'Здания',icon:'🏛️',w:7,d:6,h:4,kind:'hall',color:'#e8d7ad'},
+{id:'tree',name:'Дерево',cat:'Природа',icon:'🌳',w:2,d:2,h:3.5,kind:'tree',color:'#6da96c'},
+{id:'bush',name:'Куст',cat:'Природа',icon:'🌿',w:1,d:1,h:1.1,kind:'bush',color:'#5c9d63'},
+{id:'flower',name:'Цветочная клумба',cat:'Природа',icon:'🌸',w:2,d:2,h:.35,kind:'flower',color:'#e99ab9'},
+{id:'pond',name:'Пруд',cat:'Декор',icon:'💧',w:4,d:3,h:.12,kind:'pond',color:'#6cb9d4'},
+{id:'fountain',name:'Фонтан',cat:'Декор',icon:'⛲',w:2,d:2,h:1.8,kind:'fountain',color:'#b8dce4'},
+{id:'bench',name:'Скамейка',cat:'Декор',icon:'🪑',w:2,d:1,h:.7,kind:'bench',color:'#a9784e'},
+{id:'lamp',name:'Фонарь',cat:'Декор',icon:'🏮',w:1,d:1,h:2.5,kind:'lamp',color:'#e8c66c'},
+{id:'road',name:'Дорожка',cat:'Дороги',icon:'🟫',w:2,d:1,h:.08,kind:'road',color:'#c6b69b'},
+{id:'path',name:'Каменная дорожка',cat:'Дороги',icon:'⬜',w:1,d:1,h:.08,kind:'path',color:'#d7d4c9'}
+];
+const placed=[];let active=null,selected=null,showGrid=true,drag=null;
+const mat=c=>new THREE.MeshStandardMaterial({color:c,roughness:.88});
+function box(parent,x,y,z,w,h,d,color,round=false){let m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(color));m.position.set(x,y+h/2,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
+function roof(parent,x,y,z,w,h,d,color){let g=new THREE.ConeGeometry(Math.max(w,d)*.78,h,4);let m=new THREE.Mesh(g,mat(color));m.rotation.y=Math.PI/4;m.position.set(x,y+h/2,z);m.castShadow=true;parent.add(m)}
+function makeObject(def){let g=new THREE.Group();const w=def.w,d=def.d,h=def.h,c=def.color;
+if(def.kind==='house'||def.kind==='shop'||def.kind==='hall'){box(g,0,0,0,w,h*.62,d,c);roof(g,0,h*.62,0,w,h*.42,d,def.kind==='shop'?'#bf718d':'#b95d68');box(g,0,h*.18,d/2+.012,w*.22,h*.38,.04,'#8b5a48');for(let s of [-1,1]){box(g,s*w*.28,h*.28,d/2+.02,w*.18,h*.2,.05,'#8bc8dc')}if(def.kind==='shop')box(g,0,h*.53,d/2+.06,w*.65,.22,.12,'#fff0cf')}
+else if(def.kind==='tower'){box(g,0,0,0,w,h*.8,d,c);roof(g,0,h*.8,0,w,h*.4,d,'#725c9e');box(g,0,h*.18,d/2+.02,.65,.9,.05,'#654c4a')}
+else if(def.kind==='tree'){let trunk=box(g,0,0,0,.32,h*.55,.32,'#886044');for(let i=0;i<3;i++){let s=new THREE.Mesh(new THREE.SphereGeometry(.85-i*.09,12,10),mat(i===1?'#7fb96c':'#5c9f63'));s.position.set((i-1)*.34,h*.48+i*.46,0);s.scale.set(1,.95,1);s.castShadow=true;g.add(s)}}
+else if(def.kind==='bush'||def.kind==='flower'){let m=new THREE.Mesh(new THREE.SphereGeometry(def.kind==='bush'?.48:.35,12,10),mat(c));m.position.y=.35;g.add(m);if(def.kind==='flower')for(let i=0;i<5;i++){let p=new THREE.Mesh(new THREE.SphereGeometry(.16,8,6),mat('#f3a5c7'));p.position.set(Math.cos(i*1.256)*.3,.5,Math.sin(i*1.256)*.3);g.add(p)}}
+else if(def.kind==='pond'){let m=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,.08,32),mat(c));m.scale.set(w*.9,1,d*.9);m.position.y=.05;g.add(m)}
+else if(def.kind==='fountain'){let b=new THREE.Mesh(new THREE.CylinderGeometry(.9,.9,.25,20),mat('#b9c3c4'));b.scale.set(w/2,1,d/2);b.position.y=.14;g.add(b);let p=new THREE.Mesh(new THREE.CylinderGeometry(.22,.3,.9,12),mat('#e2e4df'));p.position.y=.65;g.add(p);let a=new THREE.Mesh(new THREE.SphereGeometry(.2,12,8),mat('#72c7e4'));a.position.y=1.2;g.add(a)}
+else if(def.kind==='bench'){box(g,0,.35,0,w*.85,.15,d*.55,'#a9784e');for(let x of [-.65,.65])box(g,x,0,0,.12,.38,.12,'#6e5038');box(g,0,.58,-.35,w*.85,.45,.12,'#b78356')}
+else if(def.kind==='lamp'){box(g,0,0,0,.13,h*.8,.13,'#5d6870');let l=new THREE.Mesh(new THREE.SphereGeometry(.3,12,10),mat('#ffe7a0'));l.position.y=h*.86;g.add(l)}
+else {box(g,0,0,0,w,.08,d,c)}
+g.userData={def};return g}
+function worldPos(x,z){return new THREE.Vector3(x-W/2+.5,0,z-H/2+.5)}
+function footprint(def,rot){return rot%2?[def.d,def.w]:[def.w,def.d]}
+function cellFromPoint(p){return {x:Math.floor(p.x+W/2),z:Math.floor(p.z+H/2)}}
+function valid(def,x,z,rot,ignore=null){let [w,d]=footprint(def,rot);if(x<0||z<0||x+w>W||z+d>H)return false;return !placed.some(o=>o!==ignore&&o.def.kind!=='road'&&o.def.kind!=='path'&&def.kind!=='road'&&def.kind!=='path'&&!(x+w<=o.x||o.x+o.w<=x||z+d<=o.z||o.z+o.d<=z))}
+function positionObj(o){let [w,d]=footprint(o.def,o.rot);o.group.position.set(o.x-W/2+w/2,0,o.z-H/2+d/2);o.group.rotation.y=o.rot*Math.PI/2;o.w=w;o.d=d}
+function add(def,x,z,rot=0){if(!valid(def,x,z,rot))return false;let group=makeObject(def),o={def,x,z,rot,group};positionObj(o);scene.add(group);placed.push(o);select(o);return true}
+function select(o){if(selected?.group)selected.group.traverse(m=>{if(m.material?.emissive)m.material.emissive.setHex(0)});selected=o;if(o){o.group.traverse(m=>{if(m.material&&m.isMesh){m.material=m.material.clone();m.material.emissive=new THREE.Color('#443047');m.material.emissiveIntensity=.22}});document.querySelector('#selectedInfo').textContent=o.def.name+' · '+o.w+'×'+o.d+' клеток · X '+o.x+' / Z '+o.z}else document.querySelector('#selectedInfo').textContent='Ничего не выбрано'}
+function removeSelected(){if(!selected)return;scene.remove(selected.group);placed.splice(placed.indexOf(selected),1);selected=null;document.querySelector('#selectedInfo').textContent='Ничего не выбрано'}
+function toast(s){let t=document.querySelector('#toast');t.textContent=s;t.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.style.display='none',1900)}
+const cats=['Все',...new Set(data.map(x=>x.cat))];let cat='Все';
+document.querySelector('#cats').innerHTML=cats.map(c=>'<button>'+c+'</button>').join('');document.querySelectorAll('#cats button').forEach(b=>b.onclick=()=>{cat=b.textContent;document.querySelectorAll('#cats button').forEach(x=>x.classList.toggle('active',x===b));renderCatalog()});document.querySelector('#cats button').classList.add('active');
+function renderCatalog(){let q=document.querySelector('#search').value.toLowerCase();document.querySelector('#catalog').innerHTML=data.filter(d=>(cat==='Все'||d.cat===cat)&&d.name.toLowerCase().includes(q)).map(d=>'<button class="item '+(active?.id===d.id?'sel':'')+'" data-id="'+d.id+'"><span class="ico">'+d.icon+'</span>'+d.name+'<br><small>'+d.w+'×'+d.d+' клетки</small></button>').join('');document.querySelectorAll('.item').forEach(b=>b.onclick=()=>{active=data.find(d=>d.id===b.dataset.id);renderCatalog();document.querySelector('#side').classList.remove('open');toast('Выбрано: '+active.name+' — коснись карты для размещения')})}
+renderCatalog();document.querySelector('#search').oninput=renderCatalog;
+const ray=new THREE.Raycaster(),pointer=new THREE.Vector2(),plane=new THREE.Plane(new THREE.Vector3(0,1,0),0),hit=new THREE.Vector3();
+function point(e){let r=canvas.getBoundingClientRect();pointer.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(pointer,camera);return ray.ray.intersectPlane(plane,hit)?hit.clone():null}
+canvas.addEventListener('pointerdown',e=>{let p=point(e);if(!p)return;let objs=placed.map(o=>o.group);let hits=ray.intersectObjects(objs,true);if(hits.length){let g=hits[0].object;while(g.parent&&!g.userData.def)g=g.parent;let o=placed.find(x=>x.group===g);if(o){select(o);drag={o,start:e.clientX,sy:e.clientY,moved:false};controls.enabled=false;canvas.setPointerCapture(e.pointerId);return}}if(active){let c=cellFromPoint(p);if(add(active,c.x,c.z))toast('Объект размещён');else toast('Здесь нельзя разместить объект')}else select(null)});
+canvas.addEventListener('pointermove',e=>{if(!drag)return;let p=point(e);if(!p)return;let c=cellFromPoint(p),o=drag.o;if(c.x!==o.x||c.z!==o.z){drag.moved=true;let old={x:o.x,z:o.z};o.x=c.x;o.z=c.z;if(valid(o.def,o.x,o.z,o.rot,o))positionObj(o);else{o.x=old.x;o.z=old.z}}});
+canvas.addEventListener('pointerup',()=>{if(drag){controls.enabled=true;drag=null}});
+document.querySelector('#rotate').onclick=()=>{if(!selected)return;let r=(selected.rot+1)%4;if(valid(selected.def,selected.x,selected.z,r,selected)){selected.rot=r;positionObj(selected);select(selected)}else toast('Не хватает места для поворота')};
+document.querySelector('#delete').onclick=removeSelected;document.querySelector('#clear').onclick=()=>{if(!confirm('Удалить все объекты с карты?'))return;for(let o of [...placed])scene.remove(o.group);placed.length=0;select(null)};
+document.querySelector('#grid').onclick=()=>{showGrid=!showGrid;grid.visible=showGrid;document.querySelector('#grid').textContent=showGrid?'Сетка ✓':'Сетка —'};
+function serial(){return {format:'ponyville-layout-v1',map:{width:W,height:H},objects:placed.map(o=>({id:o.def.id,x:o.x,z:o.z,rotation:o.rot}))}}
+function load(obj){if(obj.map?.width!==W||obj.map?.height!==H)throw Error('Размер карты не совпадает (нужна 50×40)');for(let o of [...placed])scene.remove(o.group);placed.length=0;for(let x of obj.objects||[]){let d=data.find(y=>y.id===x.id);if(d)add(d,x.x,x.z,x.rotation||0)}}
+document.querySelector('#save').onclick=()=>{localStorage.setItem('ponyville-project',JSON.stringify(serial()));toast('Проект сохранён на устройстве')};
+document.querySelector('#export').onclick=()=>{let a=document.createElement('a'),blob=new Blob([JSON.stringify(serial(),null,2)],{type:'application/json'});a.href=URL.createObjectURL(blob);a.download='ponyville-project.json';a.click();URL.revokeObjectURL(a.href)};
+document.querySelector('#import').onclick=()=>document.querySelector('#file').click();document.querySelector('#file').onchange=async e=>{try{load(JSON.parse(await e.target.files[0].text()));toast('Проект загружен')}catch(err){toast('Ошибка файла: '+err.message)}};
+try{let s=localStorage.getItem('ponyville-project');if(s)load(JSON.parse(s))}catch(e){}
+document.querySelector('#catalogToggle').onclick=()=>document.querySelector('#side').classList.toggle('open');
+function resize(){let r=canvas.getBoundingClientRect();camera.aspect=r.width/r.height;camera.updateProjectionMatrix();renderer.setSize(r.width,r.height,false)}new ResizeObserver(resize).observe(canvas);resize();
+function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)}animate();
 </script></body></html>
